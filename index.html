@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIARSIP - Sistem Informasi Arsip Surat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loader" class="loader">
+        <div class="loader-orbit">
+            <div class="orbit-ring"></div>
+            <div class="orbit-core"></div>
+            <div class="orbit-dot"></div>
+        </div>
+        <h2>SIARSIP</h2>
+        <p>Preparing your workspace...</p>
+        <div class="loading-line"><span></span></div>
+    </div>
+
+    <!-- LOGIN -->
+    <section id="loginPage" class="login-page hidden">
+        <div class="login-decoration"></div>
+
+        <div class="login-card">
+            <div class="app-logo">
+                <svg viewBox="0 0 48 48" width="48" height="48">
+                    <path d="M8 15 L24 6 L40 15 L24 24 Z" fill="#9BAFC5"/>
+                    <path d="M8 15 L24 24 L24 42 L8 33 Z" fill="#526D89"/>
+                    <path d="M40 15 L24 24 L24 42 L40 33 Z" fill="#7189A4"/>
+                </svg>
+            </div>
+            <h1>Welcome Back</h1>
+            <p class="muted">Masuk ke ruang kerja SIARSIP</p>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input id="username" type="text"
+                    placeholder="Masukkan username" required>
+
+                <label>Password</label>
+                <input id="password" type="password"
+                    placeholder="Masukkan password" required>
+
+                <p id="loginError" class="error"></p>
+                <button type="submit" class="primary-btn">
+                    Masuk ke Dashboard
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div class="login-footer">Developed by Ibnu</div>
+        </div>
+    </section>
+
+    <!-- APLIKASI -->
+    <div id="app" class="app hidden">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="small-logo">
+                    <svg viewBox="0 0 48 48" width="35" height="35">
+                        <path d="M8 15 L24 6 L40 15 L24 24 Z" fill="#9BAFC5"/>
+                        <path d="M8 15 L24 24 L24 42 L8 33 Z" fill="#526D89"/>
+                        <path d="M40 15 L24 24 L24 42 L40 33 Z" fill="#7189A4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>SIARSIP</h2>
+                    <small>Document Management</small>
+                </div>
+            </div>
+
+            <p class="menu-title">MENU UTAMA</p>
+
+            <button class="nav-btn active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="masuk">
+                <span>↙</span> Surat Masuk
+            </button>
+
+            <button class="nav-btn" data-page="keluar">
+                <span>↗</span> Surat Keluar
+            </button>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">I</div>
+                    <div>
+                        <strong>Admin SIARSIP</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">
+                    ⇥ Keluar Aplikasi
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="muted">Sistem Informasi Arsip Surat</p>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="top-right">
+                    <span id="currentDate"></span>
+                    <div class="avatar">I</div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboardPage" class="page">
+                <div class="welcome">
+                    <div>
+                        <p>ADMINISTRATOR</p>
+                        <h2>Selamat Datang di SIARSIP</h2>
+                        <span>Kelola dan pantau seluruh arsip surat Anda.</span>
+                    </div>
+                    <div class="welcome-symbol">◇</div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">↙</div>
+                        <p>Total Surat Masuk</p>
+                        <h2 id="totalMasuk">0</h2>
+                        <small>Dokumen terdaftar</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">↗</div>
+                        <p>Total Surat Keluar</p>
+                        <h2 id="totalKeluar">0</h2>
+                        <small>Dokumen terdaftar</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">▤</div>
+                        <p>Total Arsip</p>
+                        <h2 id="totalArsip">0</h2>
+                        <small>Seluruh dokumen</small>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Arsip Terbaru</h3>
+                            <p>Daftar dokumen yang terakhir ditambahkan.</p>
+                        </div>
+                        <button class="secondary-btn"
+                            onclick="showPage('masuk')">
+                            Lihat Surat Masuk
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nomor Surat</th>
+                                    <th>Perihal</th>
+                                    <th>Jenis</th>
+                                    <th>Tanggal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SURAT MASUK -->
+            <section id="masukPage" class="page hidden">
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Data Surat Masuk</h3>
+                            <p>Kelola seluruh dokumen surat yang diterima.</p>
+                        </div>
+                        <button class="primary-btn" onclick="openModal('masuk')">
+                            + Tambah Surat
+                        </button>
+                    </div>
+
+                    <input class="search-input" id="searchMasuk"
+                        placeholder="Cari nomor surat atau perihal..."
+                        oninput="renderTable('masuk')">
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nomor Surat</th>
+                                    <th>Pengirim</th>
+                                    <th>Perihal</th>
+                                    <th>Tanggal</th>
+                                    <th>File</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="masukTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SURAT KELUAR -->
+            <section id="keluarPage" class="page hidden">
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Data Surat Keluar</h3>
+                            <p>Kelola seluruh dokumen surat yang dikirim.</p>
+                        </div>
+                        <button class="primary-btn" onclick="openModal('keluar')">
+                            + Tambah Surat
+                        </button>
+                    </div>
+
+                    <input class="search-input" id="searchKeluar"
+                        placeholder="Cari nomor surat atau perihal..."
+                        oninput="renderTable('keluar')">
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nomor Surat</th>
+                                    <th>Tujuan</th>
+                                    <th>Perihal</th>
+                                    <th>Tanggal</th>
+                                    <th>File</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="keluarTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <footer>© 2026 SIARSIP | Developed by Ibnu</footer>
+        </main>
+    </div>
+
+    <!-- FORM TAMBAH SURAT -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-heading">
+                <div>
+                    <h2 id="modalTitle">Tambah Surat</h2>
+                    <p>Lengkapi informasi dokumen berikut.</p>
+                </div>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+
+            <form id="letterForm">
+                <input type="hidden" id="letterType">
+
+                <label>Nomor Surat</label>
+                <input id="nomor" required
+                    placeholder="Contoh: 001/ADM/XII/2026">
+
+                <label id="partyLabel">Pengirim</label>
+                <input id="pihak" required
+                    placeholder="Nama instansi atau pihak">
+
+                <label>Perihal Surat</label>
+                <input id="perihal" required
+                    placeholder="Masukkan perihal surat">
+
+                <label>Tanggal Surat</label>
+                <input type="date" id="tanggal" required>
+
+                <label>Unggah File Dokumen</label>
+                <input type="file" id="fileInput"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt">
+
+                <small class="file-note">
+                    File disimpan di penyimpanan browser. Kapasitas
+                    bergantung pada ruang yang tersedia.
+                </small>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn"
+                        onclick="closeModal()">Batal</button>
+                    <button type="submit" class="primary-btn">
+                        Simpan Surat
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
